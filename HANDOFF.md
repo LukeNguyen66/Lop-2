@@ -175,3 +175,16 @@ tắc"/"Kỹ thuật mới" ở mỗi mục lịch sử đợt) — đặc bii�
   luyện tập (chính tả, từ ngữ, câu, dấu câu) tự soạn dựa trên đúng chủ điểm/từ khoá
   sách đưa ra.
 - Bài chưa đối chiếu được với trang sách thật thì giữ nhãn "bản nháp".
+
+---
+
+## 8. CẬP NHẬT 30/12/2026 — thứ tự nạp file và phần mới
+
+Thứ tự `<script>` trong `index.html` (không đổi thứ tự):
+`curriculum-data → icons-data → content-tap2 → learn-steps → content-gd3 → content-tv-sgk → content-dang-moi →
+tv-goc-data → engine → quiz-types → tv-goc`.
+- `content-dang-moi.js`: gắn câu nối cột / Đúng-Sai / sơ đồ máy tính vào `gen` các bài.
+- `tv-goc-data.js`: dữ liệu chữ hoa, đoạn nghe – viết, bài đọc (tạo thêm bài `doc_t1_xx`, `doc_t2_xx` trong `CONTENT`), nói và nghe.
+- `quiz-types.js`: vẽ và chấm 3 dạng câu mới. `tv-goc.js`: 4 góc Tiếng Việt, giọng đọc, ghi âm, phiếu ô li + in.
+- `fonts/`: phông Sao Mai Tập Viết (OFL) cho phiếu tập viết.
+Chi tiết: `docs/NHAT-KY-TIEN-DO.md`, mục đầu tiên.

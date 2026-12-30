@@ -760,7 +760,8 @@ function buildQuizList(mode){
   const fixed=(curContent[mode]||[]).slice();
   const pool=curContent.gen||[];
   let list=fixed.slice();
-  const sig=q=>q.q+'|'+String(q.expr||'')+'|'+String(q.answer)+'|'+JSON.stringify(q.pairs||q.items||q.chain||'');
+  // chữ ký để tránh trùng câu: cùng câu hỏi + cùng bộ lựa chọn (không kể thứ tự xáo) coi là trùng
+  const sig=q=>q.q+'|'+String(q.expr||'')+'|'+(q.options?q.options.slice().sort().join('§'):String(q.answer))+'|'+JSON.stringify(q.pairs||q.items||q.chain||'');
   const seen=new Set(list.map(sig));
   let guard=0;
   while(list.length<QUIZ_TARGET && pool.length>0 && guard<80){

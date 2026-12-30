@@ -5,6 +5,37 @@
 
 ## TRẠNG THÁI HIỆN TẠI
 
+**🆕 ĐỢT 30/12/2026 (Claude, nhánh `bo-sung-phan-thieu-va-nghe-viet`, CHƯA merge vào main) — bổ sung phần còn thiếu + nghe – viết:**
+- **3 dạng câu mới trong engine** (`js/quiz-types.js`, nạp sau engine.js): nối cột (`type:"match"`, `pairs`), Đúng/Sai
+  nhiều ý (`type:"tf"`, `items`), sơ đồ máy tính (`type:"fill"` + `chain:{vals,ops,blank}`, dùng bàn phím số sẵn có).
+  engine.js chỉ sửa 3 chỗ: `renderQ` gọi 2 hàm mới, `renderFill` vẽ sơ đồ, `buildQuizList` chống trùng câu tốt hơn
+  (so cả bộ lựa chọn, không kể thứ tự xáo).
+- **Gắn vào bài** (`js/content-dang-moi.js`, nạp sau content-tv-sgk.js): chỉ thêm hàm sinh câu vào `gen`, phạm vi số theo
+  đúng bài (bài qua 10 chỉ đến 20, bài không nhớ không sinh phép tính có nhớ, bài nhân/chia chỉ bảng 2 và 5…). Tiếng Việt:
+  nối cột tạo câu (Ai – làm gì / thế nào / là gì) do trợ lý tự soạn, mỗi bộ chỉ có một cách nối hợp nghĩa; Đúng/Sai chính tả
+  tự sinh từ ngân hàng câu sẵn có (chỉ cặp phụ âm đầu, vì điền vần sẽ mất dấu thanh).
+- **4 góc Tiếng Việt** ở đầu danh sách bài Tiếng Việt (`js/tv-goc-data.js` dữ liệu, `js/tv-goc.js` giao diện):
+  ✍️ Viết chữ hoa (phiếu ô li A4 in được: chữ mẫu, chữ nét đứt để tô, dòng tự viết, câu ứng dụng);
+  🎧 Nghe – viết (giọng đọc của máy đọc từng cụm, đọc lặp, đọc dấu câu, đọc soát lỗi, bố mẹ chấm số lỗi → sao; bố mẹ tự
+  nhập được đoạn trong sách, lưu trên máy); 📖 Luyện đọc (18 bài đọc tự soạn theo chủ điểm, đọc mẫu từng câu, ghi âm nghe
+  lại, câu hỏi hiểu bài trong engine Học/Luyện tập/Kiểm tra); 🗣️ Nói và nghe (16 bài tập 1: số trang sách, các bước kể
+  chuyện theo tranh hoặc câu gợi ý tự viết, ghi âm nghe lại, tự kiểm tra → sao).
+- **Nguồn:** chữ hoa, câu ứng dụng, số trang tập 1 đọc từ mục lục + trang "Viết" của file `TiengViet-2-KNTT-tap-1.pdf` (Google
+  Drive). **Tập 2 chưa đối chiếu** (file >10 MB, không tải được qua công cụ): chữ Q…Y xếp theo bảng chữ cái, câu ứng dụng tự soạn,
+  Nói và nghe tập 2 chưa có. Đoạn nghe – viết và bài đọc đều tự soạn, KHÔNG chép SGK. Tất cả giữ nhãn "bản nháp".
+- **Phông chữ mẫu:** Sao Mai Tập Viết + bản nét đứt (giấy phép mở OFL, `fonts/`). Tỉ lệ chữ hoa : chữ thường = 800 : 320 =
+  5 li : 2 li, nên cỡ chữ 12,5 mm = chữ hoa cỡ vừa 5 li; 6,25 mm = cỡ nhỏ 2,5 li. Hình chữ gần mẫu chữ trường học nhưng có thể
+  khác vài nét nhỏ so với hình trong SGK.
+- **Giọng đọc:** Web Speech API (`speechSynthesis`), tự chọn giọng tiếng Việt có trên máy (iPad thường có giọng "Linh").
+  Nếu máy không có giọng tiếng Việt, app hiện hướng dẫn và cho bố mẹ xem chữ để đọc giúp. **Chưa thử trên iPad thật.**
+- **Ghi âm:** MediaRecorder, chỉ giữ trong bộ nhớ trang để nghe lại, không lưu, không gửi.
+- **Đã kiểm tra:** stress-test 600 lần mỗi hàm sinh (92.000+ câu 3 dạng mới, đáp án tính lại bằng code) — 0 lỗi; chạy hết
+  146 bài trong jsdom (Học → Luyện tập → Kiểm tra × 3 lượt, 8.220 câu, trả lời đúng hết được điểm tối đa) — 0 lỗi; chạy thử 4 góc
+  (31 đoạn nghe – viết, 24 phiếu, 18 bài đọc, 16 bài nói và nghe) với giọng đọc giả lập — 0 lỗi; vẽ lại phiếu ra ảnh để soát bố cục.
+  Máy làm việc không có trình duyệt thật nên **chưa thử trên Safari iPad** (giọng đọc, ghi âm, in).
+- **Lưu ý kỹ thuật:** tv-goc.js bọc lại `openSubject`, `goBack`, `renderBlocksHtml`, `mountBlocksInteractive` (gọi hàm gốc rồi
+  thêm phần mới) — không sửa các hàm gốc trong engine.js.
+
 **🆕 ĐỐI CHIẾU LẠI VỚI 4 CUỐN SGK THẬT (sửa sai sót của các đợt trước):**
 - **Sách có sẵn trong máy:** `D:\Drive - Loc\My Drive\Claude Code\Lop2\02-Tai nguyen\` gồm 4 file PDF:
   `Toan-2-KNTT-tap-1.pdf`, `Toan-2-KNTT-tap-2.pdf`, `TiengViet-2-KNTT-tap-1.pdf`, `TiengViet-2-KNTT-tap-2.pdf`.

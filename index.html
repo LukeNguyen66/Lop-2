@@ -10,8 +10,6 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-</head>
-<body>
 <div class="wrap">
   <div class="top">
     <button class="icon-btn hidden" id="backBtn" onclick="goBack()">‹ Quay lại</button>
@@ -77,6 +75,15 @@
     </div>
   </section>
 
+  <!-- 8. GÓC TIẾNG VIỆT (js/tv-goc.js) -->
+  <section class="screen" id="s_goc">
+    <div class="section-label" id="gocLabel">Tiếng Việt</div>
+    <div id="gocList"></div>
+  </section>
+  <section class="screen" id="s_phieu"><div class="learn-body" id="phieuBody"></div></section>
+  <section class="screen" id="s_nv"><div class="learn-body" id="nvBody"></div></section>
+  <section class="screen" id="s_nn"><div class="learn-body" id="nnBody"></div></section>
+
   <!-- 7. KẾT QUẢ -->
   <section class="screen" id="s_result">
     <div class="result">
@@ -93,6 +100,8 @@
   </section>
 </div>
 
+<!-- vùng in phiếu tập viết (chỉ hiện khi in) -->
+<div id="printArea"></div>
 <!-- MODAL XEM VIDEO CẢNH (dạy học, khám bệnh...) -->
 <div class="video-modal" id="videoModal" onclick="closeSceneModal(event)">
   <div class="video-modal-box">
@@ -108,7 +117,9 @@
 <script src="js/content-gd3.js"></script>
 <script src="js/content-tv-sgk.js"></script>
 <script src="js/content-dang-moi.js"></script>
+<script src="js/tv-goc-data.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/quiz-types.js"></script>
+<script src="js/tv-goc.js"></script>
 </body>
 </html>

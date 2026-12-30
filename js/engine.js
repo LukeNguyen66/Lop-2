@@ -760,7 +760,7 @@ function buildQuizList(mode){
   const fixed=(curContent[mode]||[]).slice();
   const pool=curContent.gen||[];
   let list=fixed.slice();
-  const sig=q=>q.q+'|'+String(q.expr||'')+'|'+String(q.answer);
+  const sig=q=>q.q+'|'+String(q.expr||'')+'|'+String(q.answer)+'|'+JSON.stringify(q.pairs||q.items||q.chain||'');
   const seen=new Set(list.map(sig));
   let guard=0;
   while(list.length<QUIZ_TARGET && pool.length>0 && guard<80){
@@ -794,6 +794,8 @@ function renderQ(){
   const body=document.getElementById('qbody');
   if(q.type==='mc') body.innerHTML=renderMC(q);
   else if(q.type==='fill') renderFill(q,body);
+  else if(q.type==='match') renderMatch(q,body);   // nối cột — js/quiz-types.js
+  else if(q.type==='tf') renderTF(q,body);         // Đúng/Sai — js/quiz-types.js
 }
 function renderMC(q){
   const L=['A','B','C','D'];
@@ -814,6 +816,7 @@ function renderFill(q,body){
   fillVal='';
   let html=`<div class="qtext">${q.q}</div>`;
   if(q.expr) html+=`<div class="qbig">${q.expr} = ?</div>`;
+  if(q.chain) html+=chainHtml(q.chain);   // sơ đồ máy tính — js/quiz-types.js
   if(q.visual) html+=`<div class="qvisual${q.vsmall?' sm':''}">${emo(q.visual)}</div>`;
   html+=`<div style="text-align:center;margin:14px 0"><span style="display:inline-block;min-width:110px;border-bottom:4px solid var(--blue);font-size:34px;font-weight:800;padding:4px 12px;color:var(--blue)" id="slot">?</span></div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:290px;margin:12px auto 0">`;
@@ -824,7 +827,8 @@ function renderFill(q,body){
   body.innerHTML=html;
 }
 function tapKey(k){ if(locked) return; if(k==='back') fillVal=fillVal.slice(0,-1); else if(fillVal.length<4) fillVal+=k;
-  document.getElementById('slot').textContent=fillVal||'?'; }
+  document.getElementById('slot').textContent=fillVal||'?';
+  const cb=document.getElementById('chainBlank'); if(cb) cb.textContent=fillVal||'?'; }
 function submitFill(){
   if(locked||fillVal==='') return; locked=true;
   const q=quizList[qi]; const slot=document.getElementById('slot');

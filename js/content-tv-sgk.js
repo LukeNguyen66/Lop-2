@@ -55,6 +55,15 @@
   const writeQ=(w)=>()=>{ const i=R(0,w.steps.length-1); const o=shuffleArr(w.steps.map(s=>s.q));
     return mc(`Khi viết ${w.what}, ý nào dưới đây là việc cần nói/viết?`, o, o.indexOf(w.steps[i].q), {hint:w.steps[i].hint||""}); };
 
+  // Đúng/Sai chính tả (chỉ dùng cho cặp PHỤ ÂM ĐẦU: điền phụ âm vào chỗ "__" ra đúng mặt chữ, dấu thanh không đổi)
+  const CONS=["c","k","q","ng","ngh","ch","tr","s","x","g","gh","r","d","gi","l","n","v"];
+  const spellTF=(bank)=>()=>{ const its=shuffleArr(bank.slice()).slice(0,3);
+    const items=its.map(it=>{ const ok=Math.random()<0.5; const wrong=it[1].filter(o=>o!==it[2]);
+      const fill=ok?it[2]:P(wrong);
+      const txt=it[0].replace(/([^\s“"(]*)__([^\s.,!?…”")]*)/,(m,a,b)=>`<b class="tf-w">${a}${fill}${b}</b>`);
+      return [txt,ok]; });
+    return {type:"tf", q:"Từ in đậm viết đúng hay sai?", items, hint:"Nhớ lại mặt chữ của từ, đọc to cả câu để kiểm tra."}; };
+
   /* ---------- nhà máy tạo bài ---------- */
   // spell: [{head, rule, chips:[[nhãn,[từ...],màu]...], bank}]; vocab:{head,groups,say}; punct:{head,steps,vis}; writing:{head,what,steps,sample}
   function lesson(spec){
@@ -65,6 +74,7 @@
       steps.push({say:`<b>Cách làm bài:</b> đọc to câu, nghĩ đến từ đúng, nhớ lại mặt chữ rồi chọn. Chưa chắc thì hỏi cô giáo hoặc tra từ điển.`});
       blocks.push({type:"stepper", title:sp.head, steps});
       gens.push(spellQ(sp.bank));
+      if(sp.bank.every(it=>it[1].every(o=>CONS.includes(o)))) gens.push(spellTF(sp.bank));
       pra.push(...sp.bank.slice(0,1).map(it=>mc(it[0],it[1].slice(),it[1].indexOf(it[2]),{two:it[1].length===2,hint:`Từ đúng là “${it[3]}”`})));
       tes.push(...sp.bank.slice(-1).map(it=>mc(it[0],it[1].slice(),it[1].indexOf(it[2]),{two:it[1].length===2})));
     });
